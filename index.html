@@ -40,7 +40,6 @@ button{min-height:48px;font:inherit;cursor:pointer}
 .pdfbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#003087;color:#fff;border:0;text-decoration:none;font-weight:800;font-size:1.15rem;padding:14px 24px;border-radius:14px;min-height:56px;box-shadow:var(--shadow);text-align:center}
 .pdfbtn:active{transform:translateY(1px)}
 .achat-note{color:var(--muted);font-weight:600;margin-bottom:0}
-.achat-message{border:1px solid var(--mustard);border-radius:12px;padding:10px 14px;background:var(--avant);font-weight:700}
 .budgets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
 .budget{border:2px solid var(--green);border-radius:16px;padding:16px 18px;background:var(--card)}
 .budget.alt{border-color:var(--mustard)}
@@ -144,9 +143,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
   </div>
   <div class="achat-pdf" id="acheter-pdf">
     <p class="achat-titre"><strong>Le PDF complet : 222 pages</strong> — les 52 semaines, les 260 menus, les 52 desserts bruts, toutes les photos.</p>
-    <p><button type="button" class="pdfbtn" data-paypal-pdf aria-describedby="paypal-note">Avoir le PDF 222 pages — payer 10&nbsp;$ par PayPal</button></p>
-    <p class="achat-note" id="paypal-note">Le lien PayPal dédié à ce PDF de 10&nbsp;$ reste à créer : le paiement n'est pas encore activé, et le PDF n'est plus en téléchargement gratuit direct.</p>
-    <p class="achat-message" role="status" hidden>Paiement pas encore activé : il faut d'abord créer le lien PayPal dédié de 10&nbsp;$ pour le PDF des menus de 222 pages. Aucun montant n'a été prélevé.</p>
+    <p><a class="pdfbtn" href="https://www.paypal.com/ncp/payment/9ELN52GT9SFUU" target="_blank" rel="noopener" aria-describedby="paypal-note">Avoir le PDF 222 pages — payer 10&nbsp;$ par PayPal</a></p>
+    <p class="achat-note" id="paypal-note">Paiement par PayPal : 10,00&nbsp;$ CAD. Livraison numérique après paiement, aucune adresse collectée.</p>
   </div>
   <div class="budgets">
     <div class="budget"><div class="prix">20 $ / semaine</div><p>On commence là. Le panier de chaque semaine ci-dessous vise <strong>20 $ ou moins</strong> pour les 5 menus <strong>et le dessert brut de la semaine</strong> (prix réguliers approximatifs à Granby, sans les spéciaux — à vérifier au magasin).</p></div>
@@ -391,12 +389,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
 </section>
 
 <footer>
-  <p>Page prête pour GitHub Pages : déposer <strong>index.html</strong> et le dossier <strong>assets/ au complet</strong> (les photos) ensemble dans le dépôt, comme les autres pages. Sans le dossier assets/, les photos ne fonctionneront pas. Le PDF de 222 pages n'est plus dans assets/ : il se vend 10&nbsp;$ par PayPal, avec un lien dédié à créer.</p>
+  <p>Page prête pour GitHub Pages : déposer <strong>index.html</strong> et le dossier <strong>assets/ au complet</strong> (les photos) ensemble dans le dépôt, comme les autres pages. Sans le dossier assets/, les photos ne fonctionneront pas. Le PDF de 222 pages n'est plus dans assets/ : il se vend 10&nbsp;$ CAD par PayPal.</p>
   <div class="achat-pdf">
     <p class="achat-titre"><strong>Le PDF complet : 222 pages</strong> — les 52 semaines au complet, 260 menus + 52 desserts bruts, toutes les photos.</p>
-    <p><button type="button" class="pdfbtn" data-paypal-pdf>Avoir le PDF 222 pages — payer 10&nbsp;$ par PayPal</button></p>
-    <p class="achat-note">Le lien PayPal dédié à ce PDF de 10&nbsp;$ reste à créer : le paiement n'est pas encore activé, et le PDF n'est plus en téléchargement gratuit direct.</p>
-    <p class="achat-message" role="status" hidden>Paiement pas encore activé : il faut d'abord créer le lien PayPal dédié de 10&nbsp;$ pour le PDF des menus de 222 pages. Aucun montant n'a été prélevé.</p>
+    <p><a class="pdfbtn" href="https://www.paypal.com/ncp/payment/9ELN52GT9SFUU" target="_blank" rel="noopener">Avoir le PDF 222 pages — payer 10&nbsp;$ par PayPal</a></p>
+    <p class="achat-note">Paiement par PayPal : 10,00&nbsp;$ CAD. Livraison numérique après paiement, aucune adresse collectée.</p>
   </div>
 </footer>
 </div>
@@ -1193,13 +1190,6 @@ if(typeof module!=="undefined"&&module.exports){module.exports.emplacement=empla
   document.getElementById('sem-suiv').addEventListener('click',function(){montrer(actuelle<52?actuelle+1:1);});
   btnTout.addEventListener('click',function(){montrer(btnTout.getAttribute('aria-pressed')==='true'?actuelle:'tout');});
   montrer(1);
-  document.querySelectorAll('[data-paypal-pdf]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var bloc=btn.closest('.achat-pdf');
-      var msg=bloc?bloc.querySelector('.achat-message'):null;
-      if(msg){msg.hidden=false;}
-    });
-  });
 })();
 </script>
 </body>
