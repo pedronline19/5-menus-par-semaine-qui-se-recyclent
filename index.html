@@ -103,6 +103,12 @@ a.chip{text-decoration:none;color:var(--ink)}
 .podcast blockquote{margin:14px 0;padding:14px 18px;border-left:5px solid var(--mustard);background:var(--bg);border-radius:0 12px 12px 0;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.5}
 .podcast audio{width:100%;margin:12px 0 4px;min-height:54px}
 .podcast .duree{color:var(--muted);font-weight:700}
+.rotation-dates{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700}
+.rotation-cout{font-weight:800;font-size:1.12rem}
+.rotation-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border-radius:14px;border:2px solid var(--green);background:var(--bg);color:var(--ink);font-weight:800;text-decoration:none;text-align:center}
+.special-moment{border:2px solid var(--mustard);border-radius:16px;padding:16px 18px;background:var(--avant);margin:16px 0}
+.special-moment .special-titre{font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.03em;margin-top:0}
+.special-moment .special-prix{font-family:Georgia,serif;font-size:1.9rem;font-weight:700}
 .feedback{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px}
 .feedback label{display:block;font-weight:800;margin:14px 0 6px}
 .feedback textarea,.feedback input[type="text"]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -114,6 +120,16 @@ a.chip{text-decoration:none;color:var(--ink)}
 .feedback .copier{background:var(--bg);color:var(--ink);border:2px solid var(--green)}
 .feedback .note{color:var(--muted);font-size:.98rem}
 .feedback .statut{font-weight:800;color:var(--green-dark);min-height:1.4em}
+.musique-robot{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:12px 20px;border-radius:999px;border:2px solid var(--mustard);background:var(--green);color:#fff;font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:800;font-size:1rem;letter-spacing:.02em;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.musique-robot{color:#141a12}}
+.musique-robot:active{transform:translateY(1px)}
+.musique-robot .barres{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+.musique-robot .barres i{display:block;width:4px;height:6px;background:currentColor;border-radius:2px}
+.musique-robot[aria-pressed="true"] .barres i{animation:robot-ondes .7s ease-in-out infinite alternate}
+.musique-robot[aria-pressed="true"] .barres i:nth-child(2){animation-delay:.18s}
+.musique-robot[aria-pressed="true"] .barres i:nth-child(3){animation-delay:.36s}
+@keyframes robot-ondes{from{height:5px}to{height:16px}}
+@media(prefers-reduced-motion:reduce){.musique-robot[aria-pressed="true"] .barres i{animation:none;height:12px}}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.98rem}
 @media(max-width:640px){
   .budgets{grid-template-columns:1fr}
@@ -124,7 +140,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
   .chaine li,.transfo{overflow-wrap:anywhere}
 }
 @media print{
-  .tabs,.achat-pdf{display:none!important}
+  .tabs,.achat-pdf,.musique-robot,#recettes-semaine{display:none!important}
   .semaine{display:block!important}
   body{font-size:8pt;line-height:1.35}
   .menu,.carte{break-inside:avoid;box-shadow:none}
@@ -134,6 +150,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
 </style>
 </head>
 <body>
+<audio id="audio-robot" src="assets/musique-robot-libre.wav" loop preload="none"></audio>
+<button type="button" class="musique-robot" id="bouton-robot" aria-pressed="false" aria-label="Jouer la musique robot en fond, en boucle, volume bas">
+  <span class="barres" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="texte-robot">▶ Musique robot</span>
+</button>
 <div class="wrap">
 
 <header class="hero">
@@ -147,6 +168,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
     <span class="chip">Protéines dans chaque recette</span>
     <span class="chip">Fiche nutritive sur chaque menu</span>
     <span class="chip">Pain et pâtes fabriqués brut, maison</span>
+    <a class="chip" href="#recettes-semaine">Recettes de la semaine : ça tourne tout seul ↓</a>
     <a class="chip" href="#podcast">Podcast : écouter + donner ton avis ↓</a>
     <a class="chip" href="#dejeuner">Déjeuner</a>
     <a class="chip" href="#diner">Dîner</a>
@@ -159,8 +181,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
   </div>
   <div class="achat-pdf" id="acheter-pdf">
     <p class="achat-titre"><strong>Le PDF complet : 222 pages</strong> — les 52 semaines, les 260 menus, les 52 desserts bruts, toutes les photos.</p>
-    <p><a class="pdfbtn" href="https://payhip.com/b/BPgj8" target="_blank" rel="noopener" aria-describedby="paypal-note">Avoir le PDF 222 pages — 18,51 $ livraison instantanée</a></p>
-    <p class="achat-note" id="paypal-note">Paiement via Payhip/PayPal : 18,51 $ CAD. Livraison instantanée du PDF après paiement.</p>
+    <p><a class="pdfbtn" href="https://payhip.com/b/BPgj8" target="_blank" rel="noopener" aria-describedby="paypal-note">Avoir le PDF 222 pages — 18,51&nbsp;$ livraison instantanée</a></p>
+    <p class="achat-note" id="paypal-note">Paiement via Payhip/PayPal : 18,51&nbsp;$ CAD. Livraison instantanée du PDF après paiement.</p>
   </div>
   <div class="budgets">
     <div class="budget"><div class="prix">20 $ / semaine</div><p>On commence là. Le panier de chaque semaine ci-dessous vise <strong>20 $ ou moins</strong> pour les 5 menus <strong>et le dessert brut de la semaine</strong> (prix réguliers approximatifs à Granby, sans les spéciaux — à vérifier au magasin).</p></div>
@@ -168,6 +190,16 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
   </div>
   <p>Les 5 menus = 5 assiettes principales par semaine, plus 1 dessert brut différent par semaine (52 desserts en tout), inclus dans le panier à 20 $. Le samedi et le dimanche, on finit les restes transformés ou on congèle en portions. Ce n'est pas 3 repas complets par jour.</p>
 </header>
+
+<section id="recettes-semaine" class="separation">
+  <h2>Recettes de la semaine — ça tourne tout seul, semaine après semaine</h2>
+  <p>Les recettes <strong>tournent au fil des semaines</strong> : à l'ouverture de la page, les <strong>5 menus différents de la semaine en cours</strong> s'affichent ici automatiquement, parmi les 52 semaines du site. La semaine suivante, ce sont les 5 menus différents de l'autre semaine, et ainsi de suite jusqu'à la semaine 52, puis la rotation recommence.</p>
+  <p>La base reste les <strong>prix réguliers, sans les spéciaux</strong>. Un spécial ne s'affiche ici que s'il est inscrit dans la page <strong>et que c'est le moment même</strong> (dans ses dates) — sinon, rien, juste les prix réguliers. Le <strong>PDF complet de 222 pages reste la référence qui garde tout</strong> : les 52 semaines, les 260 menus et les 52 desserts bruts, à acheter ci-dessus avec livraison instantanée. Ici, la rotation montre les recettes de la semaine dans le site.</p>
+  <p class="rotation-dates" id="rotation-dates" aria-live="polite">Semaine en cours : chargement…</p>
+  <div id="special-moment" class="special-moment" hidden></div>
+  <div id="rotation-contenu"></div>
+  <p><a class="rotation-btn" href="#semaines" id="rotation-panier">Voir le panier, la chaîne des transformations et le dessert brut de cette semaine ↓</a></p>
+</section>
 
 <section id="podcast" class="separation">
   <h2>Podcast — écoute, puis donne ton avis</h2>
@@ -192,7 +224,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
         <button type="button" class="copier" id="fb-copier">Copier mon avis</button>
       </div>
       <p class="statut" id="fb-statut" role="status" aria-live="polite"></p>
-      <p class="note">Écris ton avis ci-dessus, puis appuie sur « Envoyer mon avis par courriel » : ton texte sera déjà rempli dans ton application de courriel, il te restera juste à appuyer sur « Envoyer » là-bas. Rien n'est envoyé tant que tu ne le confirmes pas.</p>
+      <p class="note">Écris ton avis ci-dessus, puis appuie sur « Envoyer mon avis par courriel » : ton texte sera déjà rempli dans ton application de courriel, adressé à <strong>pedronline19@gmail.com</strong>, il te restera juste à appuyer sur « Envoyer » là-bas. Rien n'est envoyé tant que tu ne le confirmes pas.</p>
     </div>
   </div>
 </section>
@@ -433,11 +465,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
 </section>
 
 <footer>
-  <p>Page prête pour GitHub Pages : déposer <strong>index.html</strong> et le dossier <strong>assets/ au complet</strong> (les photos et le podcast MP3) ensemble dans le dépôt, comme les autres pages. Sans le dossier assets/, les photos et le podcast ne fonctionneront pas. Le PDF de 222 pages n'est plus dans assets/ : il se vend 10&nbsp;$ CAD par PayPal.</p>
+  <p>Page prête pour GitHub Pages : déposer <strong>index.html</strong> et le dossier <strong>assets/ au complet</strong> (les photos, le podcast MP3 et la musique robot libre de droits) ensemble dans le dépôt, comme les autres pages. Sans le dossier assets/, les photos, le podcast et la musique robot ne fonctionneront pas. Le PDF de 222 pages n'est plus dans assets/ : il se vend 18,51&nbsp;$ CAD via Payhip/PayPal, avec livraison instantanée après paiement.</p>
   <div class="achat-pdf">
     <p class="achat-titre"><strong>Le PDF complet : 222 pages</strong> — les 52 semaines au complet, 260 menus + 52 desserts bruts, toutes les photos.</p>
-    <p><a class="pdfbtn" href="https://payhip.com/b/BPgj8" target="_blank" rel="noopener">Avoir le PDF 222 pages — 18,51 $ livraison instantanée</a></p>
-    <p class="achat-note">Paiement via Payhip/PayPal : 18,51 $ CAD. Livraison instantanée du PDF après paiement.</p>
+    <p><a class="pdfbtn" href="https://payhip.com/b/BPgj8" target="_blank" rel="noopener">Avoir le PDF 222 pages — 18,51&nbsp;$ livraison instantanée</a></p>
+    <p class="achat-note">Paiement via Payhip/PayPal : 18,51&nbsp;$ CAD. Livraison instantanée du PDF après paiement.</p>
   </div>
 </footer>
 </div>
@@ -1180,6 +1212,66 @@ if(typeof module!=="undefined"&&module.exports){module.exports.emplacement=empla
       +'<div class="menus">'+menus+'</div>'+dessertHtml+'</div>';
   }).join('');
   document.getElementById('semaines-contenu').innerHTML=html;
+
+  /* ===== Recettes de la semaine : rotation automatique =====
+     La semaine en cours (semaine ISO de l'année, calculée à l'ouverture
+     de la page) choisit laquelle des 52 semaines s'affiche ici.
+     Semaine 53 au calendrier : la rotation de 52 recommence à la semaine 1. */
+  function semaineISO(date){
+    var cible=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+    cible.setUTCDate(cible.getUTCDate()+3-((cible.getUTCDay()+6)%7));
+    var premierJeudi=new Date(Date.UTC(cible.getUTCFullYear(),0,4));
+    premierJeudi.setUTCDate(premierJeudi.getUTCDate()+3-((premierJeudi.getUTCDay()+6)%7));
+    return 1+Math.round((cible-premierJeudi)/(7*86400000));
+  }
+  var maintenant=new Date();
+  var iso=semaineISO(maintenant);
+  var semaineRotation=((iso-1)%52)+1;
+  var lundi=new Date(maintenant.getFullYear(),maintenant.getMonth(),maintenant.getDate());
+  lundi.setDate(lundi.getDate()-((lundi.getDay()+6)%7));
+  var dimanche=new Date(lundi.getFullYear(),lundi.getMonth(),lundi.getDate()+6);
+  var formatDate=new Intl.DateTimeFormat('fr-CA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  function dateFr(d){var t=formatDate.format(d);return t.charAt(0).toUpperCase()+t.slice(1);}
+  var semaineEnCours=data.semaines[semaineRotation-1];
+  var totalRotation=semaineEnCours.panier.reduce(function(a,p){return a+p[1];},0);
+  document.getElementById('rotation-dates').innerHTML=
+    '<strong>Semaine '+semaineRotation+' sur 52</strong> — du '+esc(dateFr(lundi))+' au '+esc(dateFr(dimanche))
+    +(iso>52?' <span>(semaine '+iso+' au calendrier : la rotation de 52 semaines recommence à la semaine 1)</span>':'')
+    +'<br>'+esc(semaineEnCours.theme);
+  document.getElementById('rotation-contenu').innerHTML=
+    '<p class="rotation-cout">Le panier de cette semaine : environ '+argent(totalRotation)+' — prix réguliers, sans les spéciaux, dessert brut inclus (budget 20 $; 40 $ si ça n\'entre pas).</p>'
+    +'<div class="menus">'
+    +semaineEnCours.menus.map(function(m){return carte(m,'Cette semaine · Semaine '+semaineRotation+' · '+m.jour);}).join('')
+    +'</div>';
+
+  /* ===== Spécial du moment =====
+     Par défaut : aucun spécial inscrit (null), donc rien ne s'affiche,
+     prix réguliers seulement. Pour inscrire un vrai spécial affiché,
+     remplacer null par un objet de cette forme, avec les vraies infos
+     du spécial du moment :
+       {aliment:"Nom de l'aliment", prixSpecial:"0,00 $ / unité",
+        magasin:"Nom du magasin", debut:"AAAA-MM-JJ", fin:"AAAA-MM-JJ"}
+     Il ne s'affiche que si aujourd'hui est dans ses dates (le moment
+     même); avant ou après, il reste caché. Aucun prix spécial inventé. */
+  var SPECIAL_DU_MOMENT=null;
+  (function(){
+    var boite=document.getElementById('special-moment');
+    var s=SPECIAL_DU_MOMENT;
+    if(!s||!s.aliment||!s.prixSpecial||!s.magasin||!s.debut||!s.fin){return;}
+    function jourLocal(texte){
+      var p=String(texte).split('-');
+      if(p.length!==3){return null;}
+      var d=new Date(parseInt(p[0],10),parseInt(p[1],10)-1,parseInt(p[2],10));
+      return isNaN(d.getTime())?null:d;
+    }
+    var debut=jourLocal(s.debut),fin=jourLocal(s.fin);
+    var aujourdhui=new Date(maintenant.getFullYear(),maintenant.getMonth(),maintenant.getDate());
+    if(!debut||!fin||aujourdhui<debut||aujourdhui>fin){return;}
+    boite.innerHTML='<p class="special-titre">Spécial du moment</p>'
+      +'<p><strong>'+esc(s.aliment)+'</strong> — <span class="special-prix">'+esc(s.prixSpecial)+'</span></p>'
+      +'<p>Chez <strong>'+esc(s.magasin)+'</strong>, du '+esc(dateFr(debut))+' au '+esc(dateFr(fin))+' seulement. Le reste du panier reste aux prix réguliers.</p>';
+    boite.hidden=false;
+  })();
   document.getElementById('desserts-contenu').innerHTML=
     '<table class="liste"><caption style="text-align:left;font-weight:800;padding:6px 0">Les 52 desserts bruts, un par semaine (recette complète dans chaque semaine ci-dessus)</caption>'
     +'<tr><th>Semaine</th><th style="text-align:left">Dessert brut</th><th>Portion</th><th>Protéines</th><th>Coût (part, dans le panier)</th></tr>'
@@ -1233,7 +1325,8 @@ if(typeof module!=="undefined"&&module.exports){module.exports.emplacement=empla
   document.getElementById('sem-prec').addEventListener('click',function(){montrer(actuelle>1?actuelle-1:52);});
   document.getElementById('sem-suiv').addEventListener('click',function(){montrer(actuelle<52?actuelle+1:1);});
   btnTout.addEventListener('click',function(){montrer(btnTout.getAttribute('aria-pressed')==='true'?actuelle:'tout');});
-  montrer(1);
+  document.getElementById('rotation-panier').addEventListener('click',function(){montrer(semaineRotation);});
+  montrer(semaineRotation);
 })();
 </script>
 <script>
@@ -1268,5 +1361,37 @@ if(typeof module!=="undefined"&&module.exports){module.exports.emplacement=empla
   });
 })();
 </script>
-<audio id="musique-robot" loop preload="none" src="assets/musique-robot-libre.wav"></audio><button id="btn-musique-robot" style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:999px;border:2px solid #111;background:#ffd23f;color:#111;font-weight:700;cursor:pointer">▶ Musique robot</button><script>(function(){var a=document.getElementById('musique-robot'),b=document.getElementById('btn-musique-robot');a.volume=0.25;b.onclick=function(){if(a.paused){a.play();b.textContent='⏸ Musique robot';}else{a.pause();b.textContent='▶ Musique robot';}};document.querySelectorAll('audio').forEach(function(x){if(x!==a){x.addEventListener('play',function(){a.pause();b.textContent='▶ Musique robot';});}});})();</script></body>
+<script>
+(function(){
+  var audio=document.getElementById('audio-robot');
+  var bouton=document.getElementById('bouton-robot');
+  var texte=document.getElementById('texte-robot');
+  var podcast=document.querySelector('.podcast audio');
+  audio.volume=0.25;
+  function maj(){
+    var joue=!audio.paused;
+    bouton.setAttribute('aria-pressed',joue?'true':'false');
+    texte.textContent=joue?'⏸ Musique robot':'▶ Musique robot';
+    bouton.setAttribute('aria-label',joue?'Mettre la musique robot en pause':'Jouer la musique robot en fond, en boucle, volume bas');
+  }
+  bouton.addEventListener('click',function(){
+    if(audio.paused){
+      if(podcast&&!podcast.paused){podcast.pause();}
+      var promesse=audio.play();
+      if(promesse&&promesse.catch){promesse.catch(function(){maj();});}
+    }else{
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play',maj);
+  audio.addEventListener('pause',maj);
+  if(podcast){
+    podcast.addEventListener('play',function(){
+      if(!audio.paused){audio.pause();}
+    });
+  }
+  maj();
+})();
+</script>
+</body>
 </html>
