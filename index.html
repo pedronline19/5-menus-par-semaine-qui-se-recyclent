@@ -99,6 +99,21 @@ a.chip{text-decoration:none;color:var(--ink)}
 .carte .corps{padding:16px 18px 20px}
 .carte ul,.carte ol{margin:6px 0;padding-left:22px}
 .exclusions{border:2px solid var(--red);border-radius:16px;padding:16px 18px;background:var(--card)}
+.podcast{border:2px solid var(--green);border-radius:18px;padding:20px;background:var(--card);box-shadow:var(--shadow)}
+.podcast blockquote{margin:14px 0;padding:14px 18px;border-left:5px solid var(--mustard);background:var(--bg);border-radius:0 12px 12px 0;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.5}
+.podcast audio{width:100%;margin:12px 0 4px;min-height:54px}
+.podcast .duree{color:var(--muted);font-weight:700}
+.feedback{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px}
+.feedback label{display:block;font-weight:800;margin:14px 0 6px}
+.feedback textarea,.feedback input[type="text"]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.feedback textarea{min-height:120px;resize:vertical}
+.feedback .boutons{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.feedback .boutons a,.feedback .boutons button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:1.02rem;text-decoration:none;text-align:center}
+.feedback .courriel{background:var(--green);color:#fff;border:0}
+@media(prefers-color-scheme:dark){.feedback .courriel{color:#141a12}}
+.feedback .copier{background:var(--bg);color:var(--ink);border:2px solid var(--green)}
+.feedback .note{color:var(--muted);font-size:.98rem}
+.feedback .statut{font-weight:800;color:var(--green-dark);min-height:1.4em}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.98rem}
 @media(max-width:640px){
   .budgets{grid-template-columns:1fr}
@@ -132,6 +147,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
     <span class="chip">Protéines dans chaque recette</span>
     <span class="chip">Fiche nutritive sur chaque menu</span>
     <span class="chip">Pain et pâtes fabriqués brut, maison</span>
+    <a class="chip" href="#podcast">Podcast : écouter + donner ton avis ↓</a>
     <a class="chip" href="#dejeuner">Déjeuner</a>
     <a class="chip" href="#diner">Dîner</a>
     <a class="chip" href="#semaines">Souper : les 52 semaines</a>
@@ -152,6 +168,34 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
   </div>
   <p>Les 5 menus = 5 assiettes principales par semaine, plus 1 dessert brut différent par semaine (52 desserts en tout), inclus dans le panier à 20 $. Le samedi et le dimanche, on finit les restes transformés ou on congèle en portions. Ce n'est pas 3 repas complets par jour.</p>
 </header>
+
+<section id="podcast" class="separation">
+  <h2>Podcast — écoute, puis donne ton avis</h2>
+  <div class="podcast">
+    <h3>Étude approfondie sur les menus hebdomadaires qui se recyclent</h3>
+    <blockquote>« Imagine que la façon la plus efficace de cuisiner pour toute une semaine, sans gaspiller un gramme, ce n'est pas juste de tout préparer d'un coup, mais de faire évoluer un même panier d'ingrédients bruts successivement durant la semaine, transformant chaque reste en un nouveau plat tout aussi varié et nutritif. »</blockquote>
+    <p class="duree">Durée : environ 15 minutes · Écoute directement ici, sur ton téléphone ou ton ordinateur.</p>
+    <audio controls preload="metadata" src="assets/podcast-menus-qui-se-recyclent.mp3">
+      Ton navigateur ne peut pas lire l'audio ici. <a href="assets/podcast-menus-qui-se-recyclent.mp3">Télécharge le podcast (MP3)</a> pour l'écouter.
+    </audio>
+    <p><a href="assets/podcast-menus-qui-se-recyclent.mp3" download>Télécharger le podcast en MP3</a> pour l'écouter plus tard, même sans internet.</p>
+
+    <div class="feedback" id="feedback">
+      <h3>Donne ton feedback</h3>
+      <p>Tu as écouté le podcast ? Tu as essayé les menus ? Dis ce que tu en penses : ce qui t'a aidé, ce qui n'a pas marché, ce que tu aimerais voir dans les prochaines semaines. Ton avis aide à améliorer les menus et le podcast.</p>
+      <label for="fb-nom">Ton prénom (pas obligatoire)</label>
+      <input type="text" id="fb-nom" autocomplete="name" placeholder="Ex. : Marie">
+      <label for="fb-texte">Ton avis sur le podcast et les menus</label>
+      <textarea id="fb-texte" placeholder="Ex. : J'ai écouté le podcast, l'idée du panier qui évolue m'a donné envie d'essayer la semaine 1. Les galettes de riz, ça a marché chez nous…"></textarea>
+      <div class="boutons">
+        <a class="courriel" id="fb-courriel" href="mailto:savmvu1@gmail.com?subject=Feedback%20podcast%20et%20menus%20qui%20se%20recyclent">Envoyer mon avis par courriel</a>
+        <button type="button" class="copier" id="fb-copier">Copier mon avis</button>
+      </div>
+      <p class="statut" id="fb-statut" role="status" aria-live="polite"></p>
+      <p class="note">Écris ton avis ci-dessus, puis appuie sur « Envoyer mon avis par courriel » : ton texte sera déjà rempli dans ton application de courriel, il te restera juste à appuyer sur « Envoyer » là-bas. Rien n'est envoyé tant que tu ne le confirmes pas.</p>
+    </div>
+  </div>
+</section>
 
 <section id="dejeuner" class="separation">
   <h2>Déjeuner</h2>
@@ -389,7 +433,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:v
 </section>
 
 <footer>
-  <p>Page prête pour GitHub Pages : déposer <strong>index.html</strong> et le dossier <strong>assets/ au complet</strong> (les photos) ensemble dans le dépôt, comme les autres pages. Sans le dossier assets/, les photos ne fonctionneront pas. Le PDF de 222 pages n'est plus dans assets/ : il se vend 10&nbsp;$ CAD par PayPal.</p>
+  <p>Page prête pour GitHub Pages : déposer <strong>index.html</strong> et le dossier <strong>assets/ au complet</strong> (les photos et le podcast MP3) ensemble dans le dépôt, comme les autres pages. Sans le dossier assets/, les photos et le podcast ne fonctionneront pas. Le PDF de 222 pages n'est plus dans assets/ : il se vend 10&nbsp;$ CAD par PayPal.</p>
   <div class="achat-pdf">
     <p class="achat-titre"><strong>Le PDF complet : 222 pages</strong> — les 52 semaines au complet, 260 menus + 52 desserts bruts, toutes les photos.</p>
     <p><a class="pdfbtn" href="https://www.paypal.com/ncp/payment/9ELN52GT9SFUU" target="_blank" rel="noopener">Avoir le PDF 222 pages — payer 10&nbsp;$ par PayPal</a></p>
@@ -1190,6 +1234,38 @@ if(typeof module!=="undefined"&&module.exports){module.exports.emplacement=empla
   document.getElementById('sem-suiv').addEventListener('click',function(){montrer(actuelle<52?actuelle+1:1);});
   btnTout.addEventListener('click',function(){montrer(btnTout.getAttribute('aria-pressed')==='true'?actuelle:'tout');});
   montrer(1);
+})();
+</script>
+<script>
+(function(){
+  var nom=document.getElementById('fb-nom');
+  var texte=document.getElementById('fb-texte');
+  var courriel=document.getElementById('fb-courriel');
+  var copier=document.getElementById('fb-copier');
+  var statut=document.getElementById('fb-statut');
+  function message(){
+    var t=texte.value.trim();
+    var n=nom.value.trim();
+    var m='Feedback podcast et menus qui se recyclent : '+(t||'(écris ton avis ici)');
+    if(n){m+='\n— '+n;}
+    return m;
+  }
+  function maj(){
+    courriel.href='mailto:savmvu1@gmail.com?subject='+encodeURIComponent('Feedback podcast et menus qui se recyclent')+'&body='+encodeURIComponent(message());
+  }
+  nom.addEventListener('input',maj);
+  texte.addEventListener('input',maj);
+  maj();
+  copier.addEventListener('click',function(){
+    if(!texte.value.trim()){statut.textContent='Écris ton avis dans la boîte ci-dessus avant de le copier.';texte.focus();return;}
+    function fait(){statut.textContent='Ton avis est copié. Colle-le où tu veux l\'envoyer. Merci !';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(message()).then(fait,function(){statut.textContent='La copie n\'a pas marché sur cet appareil. Utilise le bouton courriel ci-dessus.';});
+    }else{
+      texte.select();
+      try{document.execCommand('copy');fait();}catch(e){statut.textContent='La copie n\'a pas marché sur cet appareil. Utilise le bouton courriel ci-dessus.';}
+    }
+  });
 })();
 </script>
 </body>
